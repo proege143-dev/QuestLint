@@ -1,0 +1,13 @@
+node_modules/
+coverage/
+*.log
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.DS_Store
+Thumbs.db
+Desktop.ini
+questlint-report*.json
+questlint-report*.csv

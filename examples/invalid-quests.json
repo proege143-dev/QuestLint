@@ -1,0 +1,18 @@
+{
+  "quests": [
+    {
+      "id": "open_gate",
+      "difficulty": "easy",
+      "translations": {"en": "Open the gate.", "tr": "Kapıyı aç."}
+    },
+    {
+      "id": "open_gate",
+      "difficulty": "legendary",
+      "translations": {"en": "", "tr": "   "}
+    },
+    {
+      "difficulty": "normal",
+      "translations": {"en": "Follow the river."}
+    }
+  ]
+}

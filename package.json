@@ -1,0 +1,13 @@
+{
+  "name": "questlint",
+  "version": "0.1.0",
+  "description": "Offline quest JSON validator for Roblox developers",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

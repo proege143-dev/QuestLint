@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Check Roblox quest JSON locally with QuestLint.">
+  <title>QuestLint — Quest JSON validator</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="validator.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="frame top-inner">
+      <div class="brand"><span class="mark" aria-hidden="true">{✓}</span> QuestLint</div>
+      <label class="language"><span data-i18n="language">Language</span>
+        <select id="language">
+          <option value="en" lang="en">English</option>
+          <option value="tr" lang="tr">Türkçe</option>
+        </select>
+      </label>
+    </div>
+  </header>
+  <main class="frame">
+    <div class="hero">
+      <h1 data-i18n="heading">Quest JSON validator</h1>
+      <p data-i18n="intro">Check quest IDs, difficulty levels, and translations before importing your data into Roblox.</p>
+    </div>
+    <div class="workspace">
+      <section class="panel" aria-labelledby="input-title">
+        <div class="panel-heading">
+          <h2 id="input-title" data-i18n="source">Quest data</h2>
+          <button id="sample" class="secondary" type="button" data-i18n="sample">Load sample</button>
+        </div>
+        <div id="drop-zone" class="drop">
+          <span aria-hidden="true" class="upload">↑</span>
+          <div><strong data-i18n="drop">Drop a JSON file here</strong>
+            <span class="muted small" data-i18n="fileHint">One UTF-8 JSON file, up to 2 MiB</span>
+          </div>
+          <label class="picker"><span data-i18n="browse">Browse files</span>
+            <input type="file" id="file" accept=".json,application/json">
+          </label>
+        </div>
+        <p id="file-status" class="file-status" role="status"></p>
+        <div class="editor-heading">
+          <label for="editor" data-i18n="editor">JSON editor</label>
+          <button id="clear" class="quiet" type="button" data-i18n="clear">Clear</button>
+        </div>
+        <textarea id="editor" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" placeholder='{"quests": []}'></textarea>
+        <div class="editor-actions">
+          <span class="muted small" data-i18n="editorHint">Paste or edit your JSON above.</span>
+          <button id="validate" class="primary" type="button" data-i18n="validate">Validate JSON</button>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="report-title">
+        <div class="panel-heading">
+          <h2 id="report-title" data-i18n="report">Validation report</h2>
+          <span class="muted small" id="quest-count">—</span>
+        </div>
+        <dl class="summary">
+          <div class="metric error"><dt data-i18n="errors">Errors</dt><dd id="errors">—</dd></div>
+          <div class="metric warning"><dt data-i18n="warnings">Warnings</dt><dd id="warnings">—</dd></div>
+          <div class="metric pass"><dt data-i18n="passed">Passed</dt><dd id="passed">—</dd></div>
+        </dl>
+        <p id="report-status" class="report-status" role="status"></p>
+        <ol id="findings" class="findings"></ol>
+        <div id="report-pages" class="report-pages" hidden>
+          <button id="previous-page" class="secondary" type="button" data-i18n="previousPage">Previous</button>
+          <span id="report-range" class="muted small" role="status"></span>
+          <button id="next-page" class="secondary" type="button" data-i18n="nextPage">Next</button>
+        </div>
+        <div class="exports">
+          <span class="muted small" data-i18n="export">Export report</span>
+          <button id="json" class="secondary" type="button" disabled>JSON</button>
+          <button id="csv" class="secondary" type="button" disabled>CSV</button>
+        </div>
+      </section>
+    </div>
+    <details class="schema">
+      <summary data-i18n="schema">Supported JSON format</summary>
+      <p data-i18n="schemaHelp">Each quest needs an ID, a difficulty, and non-empty English and Turkish translations. Use a top-level object containing a quests array.</p>
+      <p data-i18n="difficultyHelp">Supported difficulties are easy, normal, hard, and expert.</p>
+    </details>
+  </main>
+  <footer class="frame footer">
+    <span data-i18n="privacy">Your files stay in this browser.</span>
+    <span data-i18n="independent">v0.1.0 · MIT license · Independent Roblox community tool</span>
+  </footer>
+  <template id="sample-data">
+{
+  "quests": [
+    {
+      "id": "find_the_compass",
+      "difficulty": "easy",
+      "translations": {
+        "en": "Find the compass.",
+        "tr": "Pusulayı bul."
+      }
+    },
+    {
+      "id": "light_the_beacon",
+      "difficulty": "hard",
+      "translations": {
+        "en": "Light the beacon.",
+        "tr": "İşaret ateşini yak."
+      }
+    }
+  ]
+}
+  </template>
+</body>
+</html>

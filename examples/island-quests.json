@@ -1,0 +1,20 @@
+{
+  "quests": [
+    {
+      "id": "find_the_compass",
+      "difficulty": "easy",
+      "translations": {
+        "en": "Find the compass.",
+        "tr": "Pusulayı bul."
+      }
+    },
+    {
+      "id": "light_the_beacon",
+      "difficulty": "hard",
+      "translations": {
+        "en": "Light the beacon.",
+        "tr": "İşaret ateşini yak."
+      }
+    }
+  ]
+}
